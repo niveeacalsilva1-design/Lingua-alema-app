@@ -54,7 +54,8 @@ function App() {
             <article><span>◷</span><div><small>Horas de estudo</small><b>12h 40m</b></div></article>
           </section>
           <div className="grid">
-            <section className="card"><div className="section-title"><h3>Hoje</h3><button>Ver calendário</button></div>
+            <section className="card">
+              <div className="section-title"><h3>Hoje</h3><button>Ver calendário</button></div>
               <div className="lesson"><span className="lesson-icon">Aa</span><div><small>GRAMÁTICA · A1</small><h4>Artigos definidos</h4><p>der, die, das</p></div><button>Estudar</button></div>
               <div className="lesson"><span className="lesson-icon">◉</span><div><small>AUDITIVO · A1</small><h4>No restaurante</h4><p>Pedido e situações cotidianas</p></div><button>Estudar</button></div>
             </section>
@@ -63,12 +64,12 @@ function App() {
         </>}
 
         {tab === 'Minha trilha' && <>
-          <h2 class="page-title">Sua trilha de aprendizagem</h2>
+          <h2 className="page-title">Sua trilha de aprendizagem</h2>
           <div className="levels">{['A1','A2','B1','B2','C1','C2'].map((level,i)=><article key={level} className={i===0?'current':''}><b>{level}</b><span>{['Iniciante','Básico','Intermediário','Independente','Avançado','Domínio pleno'][i]}</span><div>{i===0?'32%':'Bloqueado'}</div></article>)}</div>
         </>}
 
         {tab === 'Flashcards' && <>
-          <h2 class="page-title">Flashcards</h2>
+          <h2 className="page-title">Flashcards</h2>
           {cards.length ? <section className="flashcard"><small>{cards[reviewIndex % cards.length].level}</small><h2>{revealed ? cards[reviewIndex % cards.length].german : cards[reviewIndex % cards.length].portuguese}</h2>{revealed && <p>{cards[reviewIndex % cards.length].portuguese}</p>}<button onClick={() => setRevealed(!revealed)}>{revealed?'Ocultar':'Mostrar resposta'}</button>{revealed&&<div className="quality"><button onClick={()=>review(0)}>Difícil</button><button onClick={()=>review(2)}>Bom</button><button onClick={()=>review(3)}>Fácil</button></div>}</section> : <p>Adicione cartões para começar.</p>}
         </>}
 
